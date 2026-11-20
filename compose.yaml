@@ -3,7 +3,7 @@ services:
 
   # Node.js backend
   app:
-    image: zohaib7542/node-api:1.0
+    image: zohaib7542/node-api:latest
     container_name: node-api
     ports:
       - "3000:3000"
