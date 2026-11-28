@@ -12,8 +12,11 @@ const redis = new Redis(REDIS_URL, {
 });
 
 // Home route
+// app.get('/', (req, res) => {
+//     res.send('Node.js + Redis application is running!');
+// });
 app.get('/', (req, res) => {
-    res.send('Node.js + Redis application is running!');
+  res.send('Node.js Application - Version 2');
 });
 
 // Health check
