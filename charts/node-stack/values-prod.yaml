@@ -1,0 +1,7 @@
+node:
+  replicaCount: 3
+  environment: production
+
+redis:
+  persistence:
+    size: 1Gi

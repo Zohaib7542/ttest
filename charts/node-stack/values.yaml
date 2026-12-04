@@ -1,0 +1,14 @@
+node:
+  replicaCount: 1
+  image:
+    repository: zohaib7542/node-api
+    tag: latest
+  port: 3000
+  environment: development
+
+redis:
+  image:
+    repository: redis
+    tag: 7-alpine
+  persistence:
+    size: 1Gi
