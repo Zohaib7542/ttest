@@ -2,7 +2,7 @@ node:
   replicaCount: 1
   environment: development
   image:
-    tag: "6623c13f53fa7547742b424da4fcb34f225e50b1"
+    tag: "81bc92648170d8b3fc2910081f89897be250faf6"
 
 redis:
   persistence:
