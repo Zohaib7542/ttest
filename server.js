@@ -1,6 +1,7 @@
 
 const express = require('express');
 const Redis = require('ioredis');
+const prom = require('@prometheus-io/client');
 
 const app = express();
 
@@ -9,6 +10,29 @@ const REDIS_URL = process.env.REDIS_URL || 'redis://localhost:6379';
 
 const redis = new Redis(REDIS_URL, {
     maxRetriesPerRequest: 3
+});
+
+// Collect Node.js CPU, memory and runtime metrics
+prom.collectDefaultMetrics();
+
+// Count HTTP requests
+const httpRequests = new prom.Counter({
+  name: 'node_api_http_requests_total',
+  help: 'Total HTTP requests received by Node.js API',
+  labelNames: ['method', 'status_code']
+});
+
+app.use((req, res, next) => {
+  if (req.path !== '/metrics') {
+    res.on('finish', () => {
+      httpRequests.inc({
+        method: req.method,
+        status_code: String(res.statusCode)
+      });
+    });
+  }
+
+  next();
 });
 
 // Home route
@@ -50,6 +74,15 @@ app.get('/visits', async (req, res) => {
             error: 'Redis operation failed'
         });
     }
+});
+
+app.get('/metrics', async (req, res) => {
+  try {
+    res.set('Content-Type', prom.register.contentType);
+    res.end(await prom.register.metrics());
+  } catch (error) {
+    res.status(500).send('Metrics unavailable');
+  }
 });
 
 app.listen(PORT, '0.0.0.0', () => {
